@@ -62,7 +62,7 @@ export default function Stock({
   // রিসেন্ট স্টক পাঠানোর ইতিহাস (Local Storage)
   const [history, setHistory] = useState(() => {
     try {
-      const saved = localStorage.getItem("novacare_stock_history");
+      const saved = localStorage.getItem("MedFast_stock_history");
       if (saved) return JSON.parse(saved);
     } catch (e) {}
     return [];
@@ -105,7 +105,7 @@ export default function Stock({
   useEffect(() => {
     try {
       localStorage.setItem(
-        "novacare_stock_history",
+        "MedFast_stock_history",
         JSON.stringify(history.slice(0, 15)),
       );
     } catch (e) {}
@@ -205,7 +205,7 @@ export default function Stock({
 
       // ৩. গ্লোবাল উইন্ডো ইভেন্ট (যাতে AllMedicine.jsx পেজ রিলোড ছাড়াই সাথে সাথে আপডেট দেখে)
       window.dispatchEvent(
-        new CustomEvent("novacare_stock_updated", {
+        new CustomEvent("MedFast_stock_updated", {
           detail: { medicineId: med._id, newStock, addedAmount: amountToAdd },
         }),
       );
@@ -223,7 +223,7 @@ export default function Stock({
       const newEntry = {
         id: Date.now().toString(),
         medicineName: med.medicineName,
-        company: med.company || "NovaCare",
+        company: med.company || "MedFast",
         addedAmount: amountToAdd,
         oldStock: currentStock,
         newStock: newStock,
@@ -263,14 +263,14 @@ export default function Stock({
   // হিস্ট্রি পরিষ্কার করা
   const handleClearHistory = () => {
     setHistory([]);
-    localStorage.removeItem("novacare_stock_history");
+    localStorage.removeItem("MedFast_stock_history");
   };
 
   return (
     <div className="min-h-screen bg-slate-50 py-6 px-3 sm:px-6">
       <div className="max-w-7xl mx-auto space-y-5">
         {/* =========================================================
-            ১. শীর্ষ ব্যানার (NovaCare Live Inventory Center)
+            ১. শীর্ষ ব্যানার (MedFast Live Inventory Center)
         ========================================================= */}
         <div className="rounded-3xl bg-gradient-to-r from-slate-950 via-teal-950 to-emerald-950 p-5 sm:p-7 text-white shadow-xl border border-teal-500/30">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -282,7 +282,7 @@ export default function Stock({
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                      NovaCare ওষুধ স্টক ইন ও রিস্টক রুম
+                      MedFast ওষুধ স্টক ইন ও রিস্টক রুম
                     </h1>
                     <span className="rounded-full bg-emerald-500/25 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-black uppercase text-emerald-300">
                       ⚡ LIVE STOCK DISPATCH

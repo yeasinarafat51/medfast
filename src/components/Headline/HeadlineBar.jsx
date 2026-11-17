@@ -7,7 +7,7 @@ const API_URL = (
 
 // ডিফল্ট শিরোনাম টেক্সট
 const DEFAULT_HEADLINES = [
-  "Welcome to MedPharm — 100% genuine certified medicines with fast delivery across Bangladesh.",
+  "Welcome toMedFast — 100% genuine certified medicines with fast delivery across Bangladesh.",
   "Temperature-controlled cold-chain logistics operational for all insulins, vaccines, and biologics.",
   "Orders placed before 2:00 PM qualify for same-day scheduled regional pharmacy delivery.",
   "24/7 dedicated pharmacy support desk and verified prescription assistance are active.",

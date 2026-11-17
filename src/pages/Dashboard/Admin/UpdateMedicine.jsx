@@ -37,20 +37,20 @@ const UpdateMedicine = () => {
   // ১. আগের সার্চ, কোম্পানি, পেজ ও ফিল্টার তথ্য রিকভার (location.state অথবা sessionStorage থেকে)
   const returnSearch =
     location.state?.search ??
-    sessionStorage.getItem("novacare_admin_med_search") ??
+    sessionStorage.getItem("MedFast_admin_med_search") ??
     "";
   const returnCompany =
     location.state?.company ??
-    sessionStorage.getItem("novacare_admin_med_company") ??
+    sessionStorage.getItem("MedFast_admin_med_company") ??
     "";
   const returnSort =
     location.state?.sort ??
-    sessionStorage.getItem("novacare_admin_med_sort") ??
+    sessionStorage.getItem("MedFast_admin_med_sort") ??
     "asc";
   const returnPage =
     Number(
       location.state?.page ??
-        sessionStorage.getItem("novacare_admin_med_page") ??
+        sessionStorage.getItem("MedFast_admin_med_page") ??
         1,
     ) || 1;
 
@@ -155,11 +155,11 @@ const UpdateMedicine = () => {
 
   // ৪. সফল এডিটের পর আগের সার্চ ও পেজে ফিরে যাওয়ার নেভিগেশন হেল্পার
   const navigateBackWithState = (editedId = id) => {
-    sessionStorage.setItem("novacare_admin_last_edited_id", editedId);
-    sessionStorage.setItem("novacare_admin_med_search", returnSearch);
-    sessionStorage.setItem("novacare_admin_med_company", returnCompany);
-    sessionStorage.setItem("novacare_admin_med_page", String(returnPage));
-    sessionStorage.setItem("novacare_admin_med_sort", returnSort);
+    sessionStorage.setItem("MedFast_admin_last_edited_id", editedId);
+    sessionStorage.setItem("MedFast_admin_med_search", returnSearch);
+    sessionStorage.setItem("MedFast_admin_med_company", returnCompany);
+    sessionStorage.setItem("MedFast_admin_med_page", String(returnPage));
+    sessionStorage.setItem("MedFast_admin_med_sort", returnSort);
 
     const targetRoute = location.state?.from || "/dashboard/all-medicines";
 

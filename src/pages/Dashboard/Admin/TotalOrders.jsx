@@ -28,7 +28,7 @@ const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).trim();
 
-const CACHE_KEY = "novacare_admin_orders_cache_v3";
+const CACHE_KEY = "MedFast_admin_orders_cache_v3";
 
 export default function TotalOrders() {
   const { user } = useAuth(); // Dashboard থেকে লগইন করা ইউজার তথ্য
@@ -907,7 +907,7 @@ export default function TotalOrders() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-                  NovaCare Pharmacy Receipt
+                  MedFast Pharmacy Receipt
                 </span>
                 <h3 className="text-lg font-black text-slate-900">
                   {selectedOrder.invoiceNo || "Invoice"}

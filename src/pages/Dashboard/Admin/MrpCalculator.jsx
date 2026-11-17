@@ -19,7 +19,7 @@ import {
   FaPills,
 } from "react-icons/fa";
 
-// NovaCare BD লাইভ মেডিসিন এপিআই
+// MedFast BD লাইভ মেডিসিন এপিআই
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).trim();
@@ -155,7 +155,7 @@ export default function MrpCalculator() {
   // ক্যালকুলেটর আইটেম স্টেট (লোকাল স্টোরেজ ক্যাশিং সহ)
   const [items, setItems] = useState(() => {
     try {
-      const saved = localStorage.getItem("novacare_box_calc_items");
+      const saved = localStorage.getItem("MedFast_box_calc_items");
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -299,7 +299,7 @@ export default function MrpCalculator() {
   // লোকাল স্টোরেজে স্বয়ংক্রিয় সংরক্ষণ
   useEffect(() => {
     try {
-      localStorage.setItem("novacare_box_calc_items", JSON.stringify(items));
+      localStorage.setItem("MedFast_box_calc_items", JSON.stringify(items));
     } catch (e) {}
   }, [items]);
 
@@ -521,7 +521,7 @@ export default function MrpCalculator() {
       return;
     }
 
-    let text = "📦 NovaCare BD — ওষুধের বক্স ও MRP হিসাব রশিদ\n";
+    let text = "📦 MedFast BD — ওষুধের বক্স ও MRP হিসাব রশিদ\n";
     text += "তারিখ: " + new Date().toLocaleDateString("bn-BD") + "\n";
     text += "----------------------------------------\n";
     items.forEach((item, idx) => {
@@ -535,7 +535,7 @@ export default function MrpCalculator() {
     text += `ডিসকাউন্ট বাদ (${discountPercent}%): -৳${discountAmount.toFixed(2)}\n`;
     text += `ছাড় বাদে মোট প্রদেয়: ৳${netPayable.toFixed(2)}\n`;
     text += "----------------------------------------\n";
-    text += "NovaCare BD (novocarebd.com) • ১০০% জেনুইন ওষুধ";
+    text += "MedFast BD (novocarebd.com) • ১০০% জেনুইন ওষুধ";
 
     navigator.clipboard.writeText(text);
     Swal.fire({
@@ -562,7 +562,7 @@ export default function MrpCalculator() {
                 </div>
                 <div>
                   <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                    NovaCare ওষুধের বক্স ও MRP ক্যালকুলেটর
+                    MedFast ওষুধের বক্স ও MRP ক্যালকুলেটর
                   </h1>
                   <p className="text-xs sm:text-sm text-emerald-300 font-medium">
                     লাইভ ডাটাবেজ থেকে MRP আসবে • বক্স কোয়ান্টিটি দিলে স্বয়ংক্রিয়

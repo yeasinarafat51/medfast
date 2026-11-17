@@ -223,7 +223,7 @@ function HeadlineManagement() {
           </div>
           <div>
             <h1 className="text-xl sm:text-2xl font-black tracking-tight">
-              NovaCare হেডলাইন ও নোটিশ পরিচালনা
+              MedFast হেডলাইন ও নোটিশ পরিচালনা
             </h1>
             <p className="text-xs text-slate-300">
               ওয়েবসাইটের উপরের ব্রেকিং নোটিশ বার সম্পূর্ণ নিয়ন্ত্রণ করুন
@@ -282,7 +282,7 @@ function HeadlineManagement() {
                 rows="2"
                 value={form.text}
                 onChange={handleChange}
-                placeholder="যেমন: NovaCare হেলথকেয়ার বার্তা: অ্যান্টিবায়োটিক ক্রয়ে রেজিঃ প্রেসক্রিপশন আবশ্যক..."
+                placeholder="যেমন: MedFast হেলথকেয়ার বার্তা: অ্যান্টিবায়োটিক ক্রয়ে রেজিঃ প্রেসক্রিপশন আবশ্যক..."
                 className="w-full rounded-2xl border border-slate-200 p-3.5 text-sm text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                 required
               />

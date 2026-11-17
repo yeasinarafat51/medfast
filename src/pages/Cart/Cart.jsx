@@ -61,7 +61,7 @@ function Cart() {
     if (item.availableStock !== undefined) {
       return Number(item.availableStock);
     }
-    return null; // স্টক ডাটা না পাওয়া গেলে
+    return null;
   };
 
   // স্টক চেক করে Quantity বাড়ানোর ফাংশন
@@ -74,7 +74,7 @@ function Cart() {
         icon: "warning",
         title: "Stock Limit Reached!",
         text: `"${item.medicineName}" স্টকে সর্বোচ্চ ${maxStock} টি আছে। এর বেশি নেওয়া যাবে না।`,
-        confirmButtonColor: "#059669",
+        confirmButtonColor: "#FC630A",
       });
       return;
     }
@@ -103,7 +103,7 @@ function Cart() {
         icon: "error",
         title: "স্টকের চেয়ে বেশি পরিমাণ!",
         text: `"${invalidItem.medicineName}" স্টকে আছে ${maxStock} টি, কিন্তু আপনার কার্টে আছে ${invalidItem.quantity} টি। অনুগ্রহ করে পরিমাণ কমান।`,
-        confirmButtonColor: "#059669",
+        confirmButtonColor: "#FC630A",
       });
       return;
     }
@@ -129,13 +129,13 @@ function Cart() {
   // ==========================================
   if (cart.length === 0) {
     return (
-      <div className="min-h-[80vh] bg-[#f8fafc] px-4 py-16 flex items-center justify-center">
-        <div className="w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-[0_4px_20px_rgba(0,0,0,0.03)] sm:p-12">
-          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+      <div className="flex min-h-[80vh] items-center justify-center bg-[#FAFAFA] px-4 py-16">
+        <div className="w-full max-w-lg rounded-3xl border border-slate-200/90 bg-white p-8 text-center shadow-sm sm:p-12">
+          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-2xl border border-[#FFD6BC] bg-[#FFF4ED] text-[#FC630A]">
             <FaShoppingBag className="text-4xl" />
           </div>
 
-          <h2 className="mt-6 text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">
+          <h2 className="mt-6 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             Your Cart is Currently Empty
           </h2>
 
@@ -146,7 +146,7 @@ function Cart() {
 
           <Link
             to="/"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-7 py-3 text-xs font-bold text-white shadow-md shadow-emerald-200 transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-700 active:scale-95 sm:text-sm"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#FC630A] px-7 py-3 text-xs font-bold text-white shadow-md shadow-[#FC630A]/25 transition duration-300 hover:-translate-y-0.5 hover:bg-[#E05302] active:scale-95 sm:text-sm"
           >
             <FaArrowLeft />
             <span>Browse Medicine Catalog</span>
@@ -160,12 +160,12 @@ function Cart() {
   // MAIN CART LAYOUT
   // ==========================================
   return (
-    <div className="min-h-screen bg-[#f8fafc] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAFAFA] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* HEADER */}
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-5">
+        <div className="mb-8 flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#FC630A] to-[#D94E00] text-white shadow-md shadow-[#FC630A]/25">
               <FaShoppingBag className="text-lg" />
             </div>
             <div>
@@ -173,7 +173,7 @@ function Cart() {
                 <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
                   Order Review
                 </h1>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-black text-emerald-700">
+                <span className="rounded-full border border-[#FFD6BC] bg-[#FFF4ED] px-2.5 py-0.5 text-xs font-black text-[#C2410C]">
                   {totalItems} {totalItems === 1 ? "Unit" : "Units"}
                 </span>
               </div>
@@ -185,7 +185,7 @@ function Cart() {
 
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-xs transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-xs transition hover:border-[#FFD6BC] hover:bg-[#FFF4ED] hover:text-[#C2410C]"
           >
             <FaArrowLeft className="text-xs" />
             <span>Continue Shopping</span>
@@ -193,22 +193,22 @@ function Cart() {
         </div>
 
         {/* 🚀 FREE DELIVERY BANNER */}
-        <div className="mb-8 flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 shadow-xs">
+        <div className="mb-8 flex items-center justify-between rounded-2xl border border-[#FFD6BC] bg-gradient-to-r from-[#FFF4ED] via-white to-[#FFF4ED] p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FC630A] text-white shadow-xs shadow-[#FC630A]/25">
               <FaTruck className="text-base" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-wider text-emerald-900 sm:text-sm">
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 sm:text-sm">
                 100% Free Home Delivery Applied!
               </h3>
-              <p className="text-[11px] text-emerald-700">
+              <p className="text-[11px] font-medium text-[#9A3412]">
                 No minimum order amount required. Fast doorstep delivery is on
                 us.
               </p>
             </div>
           </div>
-          <span className="hidden rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-black uppercase text-white sm:inline-block">
+          <span className="hidden rounded-full bg-slate-950 px-3 py-1 text-[11px] font-black uppercase text-[#FF853D] sm:inline-block">
             Free Shipping
           </span>
         </div>
@@ -222,7 +222,7 @@ function Cart() {
             {/* DESKTOP TABLE */}
             <div className="hidden overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs md:block">
               <table className="w-full text-left">
-                <thead className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <thead className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="px-6 py-4">Medicine Info</th>
                     <th className="px-6 py-4">Unit Price</th>
@@ -246,7 +246,7 @@ function Cart() {
                     return (
                       <tr
                         key={item._id}
-                        className="transition hover:bg-slate-50/60"
+                        className="transition hover:bg-[#FFF4ED]/35"
                       >
                         {/* PRODUCT DETAILS */}
                         <td className="px-6 py-4">
@@ -266,14 +266,14 @@ function Cart() {
                               />
                             </div>
                             <div>
-                              <h3 className="font-bold text-slate-900 leading-snug">
+                              <h3 className="font-bold leading-snug text-slate-900">
                                 {item.medicineName}
                               </h3>
                               <p className="mt-0.5 text-[11px] text-slate-400">
                                 {item.company || "Certified Generic"}
                               </p>
                               <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                                <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">
+                                <span className="inline-flex items-center gap-1 rounded border border-[#FFD6BC]/70 bg-[#FFF4ED] px-1.5 py-0.5 text-[9px] font-bold text-[#C2410C]">
                                   <FaRegCheckCircle className="text-[8px]" />
                                   {maxStock !== null
                                     ? `Stock: ${maxStock}`
@@ -281,7 +281,7 @@ function Cart() {
                                 </span>
 
                                 {isAtMaxStock && (
-                                  <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
+                                  <span className="inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
                                     <FaExclamationTriangle className="text-[8px]" />
                                     Max Stock Reached
                                   </span>
@@ -301,16 +301,16 @@ function Cart() {
                         {/* QUANTITY CONTROL */}
                         <td className="px-6 py-4">
                           <div className="flex flex-col items-center justify-center gap-1">
-                            <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50/70 p-1 shadow-2xs">
+                            <div className="flex items-center gap-1 rounded-xl border border-[#FFD6BC] bg-[#FFF4ED]/50 p-1 shadow-2xs">
                               <button
                                 type="button"
                                 onClick={() => decreaseQuantity(item._id)}
                                 disabled={item.quantity <= 1}
-                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-slate-600 shadow-2xs transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg bg-white text-slate-700 shadow-2xs transition hover:bg-[#FFF4ED] hover:text-[#C2410C] disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <FaMinus size={9} />
                               </button>
-                              <span className="min-w-[32px] text-center font-black text-slate-800">
+                              <span className="min-w-[32px] text-center font-black text-[#C2410C]">
                                 {item.quantity}
                               </span>
                               <button
@@ -322,7 +322,7 @@ function Cart() {
                                     ? `Maximum available stock is ${maxStock}`
                                     : "Increase quantity"
                                 }
-                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-slate-600 shadow-2xs transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg bg-[#FC630A] text-white shadow-2xs transition hover:bg-[#E05302] disabled:cursor-not-allowed disabled:opacity-40"
                               >
                                 <FaPlus size={9} />
                               </button>
@@ -338,7 +338,7 @@ function Cart() {
 
                         {/* SUBTOTAL */}
                         <td className="px-6 py-4 text-right">
-                          <span className="font-black text-emerald-700 text-sm">
+                          <span className="text-sm font-black text-[#C2410C]">
                             ৳ {itemTotal.toFixed(2)}
                           </span>
                         </td>
@@ -348,7 +348,7 @@ function Cart() {
                           <button
                             type="button"
                             onClick={() => removeFromCart(item._id)}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-slate-400 transition hover:bg-red-50 hover:text-red-600"
                             title="Remove from cart"
                           >
                             <FaTrashAlt size={12} />
@@ -375,7 +375,7 @@ function Cart() {
                 return (
                   <div
                     key={item._id}
-                    className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs"
+                    className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs"
                   >
                     <div className="flex gap-3">
                       <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-1">
@@ -391,13 +391,13 @@ function Cart() {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between">
-                          <h3 className="line-clamp-1 text-xs font-bold text-slate-800">
+                          <h3 className="line-clamp-1 text-xs font-bold text-slate-900">
                             {item.medicineName}
                           </h3>
                           <button
                             type="button"
                             onClick={() => removeFromCart(item._id)}
-                            className="text-slate-400 hover:text-red-500"
+                            className="text-slate-400 transition hover:text-red-500"
                           >
                             <FaTrashAlt size={12} />
                           </button>
@@ -406,11 +406,11 @@ function Cart() {
                           {item.company || "Medicine"}
                         </p>
                         <div className="mt-1 flex items-center gap-2">
-                          <p className="text-xs font-black text-emerald-700">
+                          <p className="text-xs font-black text-[#C2410C]">
                             ৳ {Number(item.sellingPrice || 0).toFixed(2)}
                           </p>
                           {maxStock !== null && (
-                            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">
+                            <span className="rounded border border-[#FFD6BC]/70 bg-[#FFF4ED] px-1.5 py-0.5 text-[9px] font-bold text-[#C2410C]">
                               Stock: {maxStock}
                             </span>
                           )}
@@ -420,23 +420,23 @@ function Cart() {
 
                     <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
                       <div className="flex items-center gap-2">
-                        <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+                        <div className="flex items-center gap-1 rounded-lg border border-[#FFD6BC] bg-[#FFF4ED]/50 p-0.5">
                           <button
                             type="button"
                             onClick={() => decreaseQuantity(item._id)}
                             disabled={item.quantity <= 1}
-                            className="flex h-6 w-6 items-center justify-center rounded bg-white text-slate-600 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-6 w-6 items-center justify-center rounded bg-white text-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             <FaMinus size={8} />
                           </button>
-                          <span className="min-w-[24px] text-center text-xs font-bold">
+                          <span className="min-w-[24px] text-center text-xs font-extrabold text-[#C2410C]">
                             {item.quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleIncreaseQuantity(item)}
                             disabled={isAtMaxStock}
-                            className="flex h-6 w-6 items-center justify-center rounded bg-white text-slate-600 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-6 w-6 items-center justify-center rounded bg-[#FC630A] text-white disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             <FaPlus size={8} />
                           </button>
@@ -455,7 +455,7 @@ function Cart() {
                         <span className="text-[10px] text-slate-400">
                           Total:{" "}
                         </span>
-                        <span className="text-sm font-black text-emerald-700">
+                        <span className="text-sm font-black text-[#C2410C]">
                           ৳ {itemTotal.toFixed(2)}
                         </span>
                       </div>
@@ -472,11 +472,11 @@ function Cart() {
           <div className="lg:col-span-4">
             <div className="sticky top-6 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <h2 className="text-lg font-black tracking-tight text-slate-800">
+                <h2 className="text-lg font-black tracking-tight text-slate-900">
                   Payment Summary
                 </h2>
-                <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
-                  <FaShieldAlt /> 100% Secure
+                <span className="flex items-center gap-1 text-[11px] font-bold text-[#C2410C]">
+                  <FaShieldAlt className="text-[#FC630A]" /> 100% Secure
                 </span>
               </div>
 
@@ -489,16 +489,16 @@ function Cart() {
                 </div>
 
                 {/* সর্বাবস্থায় ফ্রি ডেলিভারি */}
-                <div className="flex justify-between items-center text-slate-600">
+                <div className="flex items-center justify-between text-slate-600">
                   <span className="flex items-center gap-1.5">
-                    <FaTruck className="text-emerald-600 text-xs" />
+                    <FaTruck className="text-xs text-[#FC630A]" />
                     Delivery Charges
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-slate-400 line-through text-[11px]">
+                    <span className="text-[11px] text-slate-400 line-through">
                       ৳ 50.00
                     </span>
-                    <span className="font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-[11px]">
+                    <span className="rounded border border-[#FFD6BC] bg-[#FFF4ED] px-2 py-0.5 text-[11px] font-black text-[#C2410C]">
                       FREE
                     </span>
                   </div>
@@ -506,10 +506,10 @@ function Cart() {
 
                 <div className="border-t border-slate-100 pt-3">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-sm font-bold text-slate-800">
+                    <span className="text-sm font-bold text-slate-900">
                       Total Payable
                     </span>
-                    <span className="text-2xl font-black text-emerald-700">
+                    <span className="text-2xl font-black text-[#C2410C]">
                       ৳ {grandTotal.toFixed(2)}
                     </span>
                   </div>
@@ -530,7 +530,7 @@ function Cart() {
               <button
                 type="button"
                 onClick={handleProceedCheckout}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-md shadow-emerald-200 transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-700 active:scale-95"
+                className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FC630A] to-[#E05302] py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-[#FC630A]/25 transition duration-300 hover:-translate-y-0.5 hover:from-[#E05302] hover:to-[#C2410C] active:scale-95"
               >
                 <FaLock className="text-xs" />
                 <span>Proceed to Checkout</span>
@@ -540,19 +540,19 @@ function Cart() {
               <div className="mt-6 border-t border-slate-100 pt-4">
                 <ul className="space-y-2 text-[11px] text-slate-500">
                   <li className="flex items-center gap-2">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-[9px] font-bold">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#FFD6BC] bg-[#FFF4ED] text-[9px] font-bold text-[#FC630A]">
                       ✓
                     </span>
                     <span>100% Free Home Delivery Nationwide</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-[9px] font-bold">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#FFD6BC] bg-[#FFF4ED] text-[9px] font-bold text-[#FC630A]">
                       ✓
                     </span>
                     <span>100% Original & Unexpired Medicines</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-[9px] font-bold">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#FFD6BC] bg-[#FFF4ED] text-[9px] font-bold text-[#FC630A]">
                       ✓
                     </span>
                     <span>Cash on Delivery & Digital Payment Available</span>

@@ -22,7 +22,7 @@ const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).trim();
 
-const CACHE_KEY = "novacare_pharmacy_orders_cache_24hr_v7";
+const CACHE_KEY = "MedFast_pharmacy_orders_cache_24hr_v7";
 
 export default function OrderList() {
   const { user } = useAuth();

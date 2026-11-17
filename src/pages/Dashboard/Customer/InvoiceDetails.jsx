@@ -7,7 +7,7 @@ const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).trim();
 
-const ORDERS_CACHE_KEY = "novacare_orders_cache_v1";
+const ORDERS_CACHE_KEY = "MedFast_orders_cache_v1";
 
 function InvoiceDetails() {
   const { id } = useParams();
@@ -20,7 +20,7 @@ function InvoiceDetails() {
     }
     if (id) {
       try {
-        const savedSession = sessionStorage.getItem(`novacare_invoice_${id}`);
+        const savedSession = sessionStorage.getItem(`MedFast_invoice_${id}`);
         if (savedSession) return JSON.parse(savedSession);
       } catch {
         // ignore
@@ -42,7 +42,7 @@ function InvoiceDetails() {
       if (id) {
         try {
           sessionStorage.setItem(
-            `novacare_invoice_${id}`,
+            `MedFast_invoice_${id}`,
             JSON.stringify(passed),
           );
         } catch {
@@ -179,7 +179,7 @@ function InvoiceDetails() {
         // HEADER
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(15.5);
-        pdf.text("NOVACARE", pageWidth / 2, y, { align: "center" });
+        pdf.text("MedFast", pageWidth / 2, y, { align: "center" });
 
         y += 4.8;
         pdf.setFontSize(8);
@@ -356,13 +356,13 @@ function InvoiceDetails() {
 
         y += 5;
         pdf.setFontSize(8.2);
-        pdf.text("Thank you for choosing NovaCare!", pageWidth / 2, y, {
+        pdf.text("Thank you for choosing MedFast!", pageWidth / 2, y, {
           align: "center",
         });
 
         y += 3.6;
         pdf.setFontSize(6.8);
-        pdf.text("Powered and Managed by NovaCare", pageWidth / 2, y, {
+        pdf.text("Powered and Managed by MedFast", pageWidth / 2, y, {
           align: "center",
         });
 
@@ -508,7 +508,7 @@ function InvoiceDetails() {
           {/* HEADER */}
           <div className="text-center">
             <h1 className="text-2xl font-black tracking-wider text-black">
-              NOVACARE
+              MedFast
             </h1>
             <p className="mt-0.5 text-xs font-bold text-black">
               Pharmacy Management System
@@ -676,10 +676,10 @@ function InvoiceDetails() {
           {/* FOOTER */}
           <div className="text-center text-black">
             <p className="text-xs font-black">
-              Thank you for choosing NovaCare!
+              Thank you for choosing MedFast!
             </p>
             <p className="mt-0.5 text-[10px] font-bold">
-              Powered and Managed by NovaCare
+              Powered and Managed by MedFast
             </p>
           </div>
         </div>

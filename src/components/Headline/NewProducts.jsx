@@ -149,10 +149,10 @@ export function NewProducts({
       }
     };
 
-    window.addEventListener("novacare_medicine_added", handleCustomMedicineAdd);
+    window.addEventListener("MedFast_medicine_added", handleCustomMedicineAdd);
     return () => {
       window.removeEventListener(
-        "novacare_medicine_added",
+        "MedFast_medicine_added",
         handleCustomMedicineAdd,
       );
     };

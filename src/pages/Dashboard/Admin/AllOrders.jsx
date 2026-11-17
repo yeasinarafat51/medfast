@@ -21,7 +21,7 @@ const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).trim();
 
-const ORDERS_CACHE_KEY = "novacare_orders_cache_v1";
+const ORDERS_CACHE_KEY = "MedFast_orders_cache_v1";
 
 function AllOrders() {
   // ১. শুরুতেই ক্যাশ থেকে ডাটা নিয়ে নেওয়া হচ্ছে, যাতে লোডিং ছাড়াই সাথে সাথে দেখায়!

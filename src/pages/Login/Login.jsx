@@ -99,7 +99,7 @@ function Login() {
 
       await Swal.fire({
         icon: "success",
-        title: "Welcome to NovaCare!",
+        title: "Welcome to MedFast!",
         text: "You have logged in successfully.",
         timer: 1600,
         showConfirmButton: false,
@@ -199,7 +199,7 @@ function Login() {
 
       await Swal.fire({
         icon: "success",
-        title: "Welcome to NovaCare!",
+        title: "Welcome to MedFast!",
         text: "Google login successful.",
         timer: 1600,
         showConfirmButton: false,
@@ -279,7 +279,7 @@ function Login() {
 
                 <div>
                   <h1 className="text-3xl font-black tracking-tight">
-                    NovaCare
+                    MedFast
                   </h1>
 
                   <p className="text-sm font-medium text-blue-100">
@@ -360,7 +360,7 @@ function Login() {
 
                   <div>
                     <h1 className="text-2xl font-black text-slate-800">
-                      NovaCare
+                      MedFast
                     </h1>
 
                     <p className="text-xs font-medium text-slate-500">
@@ -382,7 +382,7 @@ function Login() {
                 </h2>
 
                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                  Sign in to your NovaCare account and continue your healthcare
+                  Sign in to your MedFast account and continue your healthcare
                   journey.
                 </p>
               </div>
@@ -541,7 +541,7 @@ function Login() {
 
               <div className="mt-8 rounded-xl border border-slate-100 bg-slate-50 p-4 text-center">
                 <p className="text-sm text-slate-500">
-                  Don't have a NovaCare account?
+                  Don't have a MedFast account?
                 </p>
 
                 <Link

@@ -82,7 +82,7 @@ function Register() {
       // ========================================
 
       await axios.post(
-        " http://localhost:5000/api/users",
+        "http://localhost:5000/api/users",
         {
           name: data.name.trim(),
           address: data.address.trim(),
@@ -109,7 +109,7 @@ function Register() {
 
       await Swal.fire({
         icon: "success",
-        title: "Welcome to NovaCare!",
+        title: "Welcome to MedFast!",
         text: "Your account has been created successfully. Please verify your email.",
         confirmButtonText: "Continue",
         confirmButtonColor: "#2563eb",
@@ -261,7 +261,7 @@ function Register() {
 
                 <div>
                   <h1 className="text-2xl font-black tracking-tight">
-                    NovaCare
+                    MedFast
                   </h1>
 
                   <p className="text-xs font-medium text-blue-100">
@@ -283,7 +283,7 @@ function Register() {
                 </h2>
 
                 <p className="mt-6 text-base leading-7 text-blue-100">
-                  Create your NovaCare account and enjoy a simple, secure and
+                  Create your MedFast account and enjoy a simple, secure and
                   convenient pharmacy experience.
                 </p>
               </div>
@@ -362,7 +362,7 @@ function Register() {
             </div>
 
             <div className="relative z-10 mt-8 text-xs text-blue-100">
-              © {new Date().getFullYear()} NovaCare. All rights reserved.
+              © {new Date().getFullYear()} MedFast. All rights reserved.
             </div>
           </div>
 
@@ -379,7 +379,7 @@ function Register() {
               </div>
 
               <div>
-                <h1 className="text-2xl font-black text-blue-700">NovaCare</h1>
+                <h1 className="text-2xl font-black text-blue-700">MedFast</h1>
 
                 <p className="text-[10px] font-medium text-slate-500">
                   Pharmacy & Healthcare
@@ -399,7 +399,7 @@ function Register() {
               </h2>
 
               <p className="mt-2 text-sm leading-6 text-slate-500">
-                Join NovaCare and manage your healthcare needs with ease.
+                Join MedFast and manage your healthcare needs with ease.
               </p>
             </div>
 
@@ -673,7 +673,7 @@ function Register() {
                   </>
                 ) : (
                   <>
-                    <span>Create NovaCare Account</span>
+                    <span>Create MedFast Account</span>
 
                     <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                   </>
@@ -685,7 +685,7 @@ function Register() {
 
             <div className="mt-7 text-center">
               <p className="text-sm text-slate-500">
-                Already have a NovaCare account?
+                Already have a MedFast account?
               </p>
 
               <Link

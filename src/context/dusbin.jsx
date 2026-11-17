@@ -435,7 +435,7 @@ function InvoiceDetails() {
 
         <div className="flex justify-between border-b pb-6">
           <div>
-            <h1 className="text-4xl font-bold text-blue-700">💊 NovaCare</h1>
+            <h1 className="text-4xl font-bold text-blue-700">💊 MedFast</h1>
 
             <p>Pharmacy Management System</p>
           </div>
@@ -573,7 +573,7 @@ function InvoiceDetails() {
         </div>
 
         <div className="mt-12 border-t pt-6 text-center text-gray-500">
-          Thank you for choosing MedPharm.
+          Thank you for choosingMedFast.
         </div>
       </div>
     </div>

@@ -115,6 +115,7 @@ function AllItemMedicine() {
           error?.response?.data?.message ||
           error?.message ||
           "Unable to load medicines.",
+        confirmButtonColor: "#FC630A",
       });
     } finally {
       if (isFirstLoad) {
@@ -195,6 +196,7 @@ function AllItemMedicine() {
         title: "Please Login First",
         text: "You need to login before adding medicine to cart.",
         confirmButtonText: "Login",
+        confirmButtonColor: "#FC630A",
       });
       return;
     }
@@ -205,6 +207,7 @@ function AllItemMedicine() {
         icon: "error",
         title: "Out of Stock",
         text: "This medicine is currently out of stock.",
+        confirmButtonColor: "#FC630A",
       });
       return;
     }
@@ -279,7 +282,6 @@ function AllItemMedicine() {
         updateQuantity(medicine._id, newQty);
       }
     } else {
-      // কোয়ান্টিটি ০ হয়ে গেলে 'Add to Cart' বাটনে ব্যাক করবে
       setCartQuantities((prev) => {
         const next = { ...prev };
         delete next[medicine._id];
@@ -302,8 +304,6 @@ function AllItemMedicine() {
 
   // =====================================================
   // ⚡ শুধুমাত্র স্টক থাকা ওষুধ ফিল্টার করা (stock > 0)
-  // স্টক আউট (stock <= 0) ওষুধগুলো পেজে দেখাবে না;
-  // যখন স্টক আসবে (stock > 0), তখন স্বয়ংক্রিয়ভাবে দেখাবে।
   // =====================================================
   const inStockMedicines = useMemo(() => {
     return medicines.filter((medicine) => {
@@ -323,13 +323,13 @@ function AllItemMedicine() {
   // =====================================================
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-slate-50">
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#FAFAFA]">
         <div className="text-center">
-          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-[#00897b]" />
-          <h2 className="mt-4 text-lg font-bold text-slate-700">
+          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-[#FFD6BC] border-t-[#FC630A]" />
+          <h2 className="mt-4 text-lg font-bold text-slate-800">
             Loading Medicines...
           </h2>
-          <p className="mt-1 text-sm text-slate-400">Please wait a moment</p>
+          <p className="mt-1 text-sm text-slate-500">Please wait a moment</p>
         </div>
       </div>
     );
@@ -339,19 +339,24 @@ function AllItemMedicine() {
   // MAIN RENDER
   // =====================================================
   return (
-    <div className="min-h-screen bg-[#f8f9fa]">
-      <div className="mx-auto max-w-7xl px-2 py-4 sm:px-4 lg:px-6">
+    <div className="min-h-screen bg-[#FAFAFA]">
+      <div className="mx-auto max-w-7xl px-2 py-5 sm:px-4 lg:px-6">
         {/* HEADER & SEARCH */}
-        <div className="mb-4">
+        <div className="mb-5">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#00897b] text-white shadow-md">
-                <FaCapsules className="text-base" />
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FC630A] to-[#D94E00] text-white shadow-md shadow-[#FC630A]/25">
+                <FaCapsules className="text-lg" />
               </div>
               <div>
-                <h1 className="text-xl font-black tracking-tight text-slate-800 sm:text-2xl">
-                  Medicines
-                </h1>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-xl font-black tracking-tight text-slate-900 sm:text-2xl">
+                    Medicines
+                  </h1>
+                  <span className="rounded-lg border border-[#FFD6BC] bg-[#FFF4ED] px-2 py-0.5 text-[11px] font-extrabold text-[#C2410C]">
+                    {inStockMedicines.length} In Stock
+                  </span>
+                </div>
                 <p className="text-[11px] text-slate-500 sm:text-xs">
                   Find genuine medicines from top pharmaceutical companies.
                 </p>
@@ -359,29 +364,31 @@ function AllItemMedicine() {
             </div>
 
             <div className="relative w-full md:w-80">
-              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs" />
+              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400" />
               <input
                 type="text"
                 value={search}
                 onChange={handleSearch}
                 placeholder="Search medicine..."
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-9 text-xs text-slate-700 shadow-sm outline-none transition focus:border-[#00897b] focus:ring-2 focus:ring-teal-100 sm:text-sm"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-9 text-xs text-slate-800 shadow-xs outline-none transition focus:border-[#FC630A] focus:ring-3 focus:ring-[#FFF4ED] sm:text-sm"
               />
               {searchLoading && (
-                <div className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin rounded-full border-2 border-slate-200 border-t-[#00897b]" />
+                <div className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin rounded-full border-2 border-[#FFD6BC] border-t-[#FC630A]" />
               )}
             </div>
           </div>
         </div>
 
-        {/* COMPANIES */}
-        <div className="mb-4 rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <FaBuilding className="text-[#00897b] text-xs" />
-            <h2 className="text-xs font-bold text-slate-700">Companies</h2>
+        {/* COMPANIES FILTER */}
+        <div className="mb-5 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-xs sm:p-4">
+          <div className="mb-2.5 flex items-center gap-1.5">
+            <FaBuilding className="text-xs text-[#FC630A]" />
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              Companies
+            </h2>
           </div>
 
-          <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
             {companies.map((company) => {
               const active = selectedCompany === company.value;
               return (
@@ -389,10 +396,10 @@ function AllItemMedicine() {
                   key={company.value || "all"}
                   type="button"
                   onClick={() => handleCompanyChange(company.value)}
-                  className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold transition-all duration-200 sm:px-4 sm:py-2 sm:text-xs ${
+                  className={`shrink-0 cursor-pointer rounded-xl px-3.5 py-1.5 text-[11px] font-bold transition-all duration-200 sm:px-4 sm:py-2 sm:text-xs ${
                     active
-                      ? "bg-[#00897b] text-white shadow-sm"
-                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-300 hover:bg-teal-50 hover:text-[#00897b]"
+                      ? "bg-[#FC630A] text-white shadow-sm shadow-[#FC630A]/25"
+                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-[#FFD6BC] hover:bg-[#FFF4ED] hover:text-[#C2410C]"
                   }`}
                 >
                   {company.name}
@@ -402,25 +409,14 @@ function AllItemMedicine() {
           </div>
         </div>
 
-        {/* FILTER COUNT */}
-        {/* <div className="mb-3 flex items-center justify-between rounded-lg border border-teal-100 bg-teal-50/70 px-3 py-2">
-          <p className="text-[11px] font-semibold text-teal-900">
-            {selectedCompany ? `Company: ${selectedCompany}` : "All Companies"}
-          </p>
-          <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 shadow-xs">
-            Showing {displayedMedicines.length} of {inStockMedicines.length} in
-            stock
-          </span>
-        </div> */}
-
-        {/* EMPTY STATE (যদি কোনো ইন-স্টক প্রোডাক্ট না থাকে) */}
+        {/* EMPTY STATE */}
         {displayedMedicines.length === 0 && (
-          <div className="my-8 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
-            <FaCapsules className="mx-auto text-3xl text-teal-600 mb-2" />
-            <h3 className="text-sm font-bold text-slate-700">
+          <div className="my-8 rounded-2xl border border-dashed border-[#FFD6BC] bg-[#FFF4ED]/40 p-10 text-center">
+            <FaCapsules className="mx-auto mb-3 text-3xl text-[#FC630A]" />
+            <h3 className="text-sm font-bold text-slate-800">
               No in-stock medicines found
             </h3>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Currently all medicines in this criteria are out of stock. They
               will appear as soon as restocked.
             </p>
@@ -447,13 +443,13 @@ function AllItemMedicine() {
             return (
               <div
                 key={medicine._id}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white p-2 shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition hover:shadow-md"
+                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white p-2 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition hover:border-[#FC630A]/45 hover:shadow-md"
               >
                 <div>
                   {/* TOP BADGE & WISHLIST HEART */}
                   <div className="relative mb-1 flex h-5 items-center justify-between">
                     {discount > 0 ? (
-                      <span className="rounded bg-[#22c55e] px-1.5 py-0.5 text-[8px] font-extrabold text-white">
+                      <span className="rounded bg-[#FC630A] px-1.5 py-0.5 text-[8px] font-extrabold text-white">
                         {discount}% OFF
                       </span>
                     ) : (
@@ -462,12 +458,12 @@ function AllItemMedicine() {
                     <button
                       type="button"
                       onClick={() => toggleWishlist(medicine._id)}
-                      className="text-slate-400 hover:text-red-500 transition"
+                      className="text-slate-400 transition hover:text-[#FC630A]"
                     >
                       {isWish ? (
-                        <FaHeart className="text-[11px] text-red-500" />
+                        <FaHeart className="text-[11px] text-[#FC630A]" />
                       ) : (
-                        <FaRegHeart className="text-[11px] text-teal-600/70" />
+                        <FaRegHeart className="text-[11px] text-[#FC630A]/70" />
                       )}
                     </button>
                   </div>
@@ -491,7 +487,7 @@ function AllItemMedicine() {
 
                   {/* PRICE (SELLING + MRP) */}
                   <div className="mt-1 flex flex-wrap items-baseline gap-1">
-                    <span className="text-[11px] font-black text-[#00897b]">
+                    <span className="text-[11px] font-black text-[#C2410C]">
                       ৳{sellingPrice.toFixed(2)}
                     </span>
                     {mrpPrice > sellingPrice && (
@@ -507,29 +503,27 @@ function AllItemMedicine() {
                 ===================================================== */}
                 <div className="mt-2 w-full">
                   {currentQty === 0 ? (
-                    /* card1: প্রাথমিক 'Add to Cart' বাটন */
                     <button
                       type="button"
                       onClick={() => handleAddToCart(medicine)}
-                      className="w-full rounded-lg bg-[#00897b] py-1.5 text-[10px] font-bold text-white shadow-xs transition hover:bg-[#00796b] active:scale-95"
+                      className="w-full cursor-pointer rounded-lg bg-[#FC630A] py-1.5 text-[10px] font-bold text-white shadow-xs shadow-[#FC630A]/20 transition hover:bg-[#E05302] active:scale-95"
                     >
                       Add to Cart
                     </button>
                   ) : (
-                    /* card2: ক্লিক করার পর [- 1 +] বাটন */
-                    <div className="flex h-7 w-full items-center justify-between rounded-lg border border-slate-300 bg-white shadow-2xs overflow-hidden">
+                    <div className="flex h-7 w-full items-center justify-between overflow-hidden rounded-lg border border-[#FFD6BC] bg-[#FFF4ED]/50 shadow-2xs">
                       {/* MINUS */}
                       <button
                         type="button"
                         onClick={(e) => handleDecrease(medicine, e)}
-                        className="flex h-full w-7 items-center justify-center text-slate-600 hover:bg-slate-100 active:scale-90 transition font-bold"
+                        className="flex h-full w-7 cursor-pointer items-center justify-center font-bold text-slate-700 transition hover:bg-[#FFF4ED] hover:text-[#C2410C] active:scale-90"
                         title="Decrease"
                       >
                         <FaMinus className="text-[8px]" />
                       </button>
 
                       {/* CURRENT QUANTITY */}
-                      <span className="flex-1 text-center font-sans text-xs font-bold text-slate-800">
+                      <span className="flex-1 text-center font-sans text-xs font-extrabold text-[#C2410C]">
                         {currentQty}
                       </span>
 
@@ -538,7 +532,7 @@ function AllItemMedicine() {
                         type="button"
                         onClick={(e) => handleIncrease(medicine, e)}
                         disabled={stock > 0 && currentQty >= stock}
-                        className="flex h-full w-7 items-center justify-center bg-[#00897b] text-white hover:bg-[#00796b] active:scale-90 transition disabled:opacity-50"
+                        className="flex h-full w-7 cursor-pointer items-center justify-center bg-[#FC630A] text-white transition hover:bg-[#E05302] active:scale-90 disabled:opacity-50"
                         title="Increase"
                       >
                         <FaPlus className="text-[8px]" />
@@ -565,48 +559,66 @@ function AllItemMedicine() {
                 ? Math.round(((mrpPrice - sellingPrice) / mrpPrice) * 100)
                 : 0);
             const currentQty = getCartQuantity(medicine);
+            const isWish = !!wishlist[medicine._id];
 
             return (
               <div
                 key={medicine._id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#FC630A]/45 hover:shadow-xl"
               >
                 <div>
-                  <div className="relative overflow-hidden bg-slate-50">
+                  <div className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white">
                     <img
                       src={medicine.image || medisin}
                       alt={medicine.medicineName || "Medicine"}
-                      className="h-52 w-full object-contain p-4 transition duration-500 hover:scale-110"
+                      className="h-52 w-full object-contain p-4 transition duration-500 group-hover:scale-105"
                       onError={(e) => {
                         e.currentTarget.src = medisin;
                       }}
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-[#00897b] px-3 py-1 text-xs font-bold text-white">
+                    <span className="absolute left-3 top-3 rounded-lg bg-slate-950/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
                       {medicine.company || "Medicine"}
                     </span>
                     {discount > 0 && (
-                      <span className="absolute right-3 top-3 rounded-full bg-[#22c55e] px-2.5 py-1 text-xs font-black text-white">
+                      <span className="absolute right-3 top-3 rounded-lg bg-[#FC630A] px-2.5 py-1 text-xs font-black text-white shadow-xs">
                         {discount}% OFF
                       </span>
                     )}
                   </div>
 
                   <div className="p-4">
-                    <h2 className="line-clamp-1 text-base font-black text-slate-800">
-                      {medicine.medicineName || "Unknown Medicine"}
-                    </h2>
-                    <div className="mt-3 rounded-xl bg-slate-50 p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="line-clamp-1 text-base font-black text-slate-900 group-hover:text-[#C2410C] transition-colors">
+                        {medicine.medicineName || "Unknown Medicine"}
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => toggleWishlist(medicine._id)}
+                        className="shrink-0 cursor-pointer pt-0.5 text-slate-400 transition hover:text-[#FC630A]"
+                        title="Wishlist"
+                      >
+                        {isWish ? (
+                          <FaHeart className="text-sm text-[#FC630A]" />
+                        ) : (
+                          <FaRegHeart className="text-sm" />
+                        )}
+                      </button>
+                    </div>
+
+                    <div className="mt-3 rounded-xl border border-slate-100 bg-slate-50/80 p-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-slate-500">MRP</span>
+                        <span className="text-xs font-medium text-slate-500">
+                          MRP
+                        </span>
                         <span className="text-xs text-slate-400 line-through">
                           ৳ {mrpPrice.toFixed(2)}
                         </span>
                       </div>
-                      <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2">
+                      <div className="mt-2 flex items-center justify-between border-t border-slate-200/80 pt-2">
                         <span className="text-sm font-bold text-slate-700">
                           Price
                         </span>
-                        <span className="text-xl font-black text-[#00897b]">
+                        <span className="text-xl font-black text-[#C2410C]">
                           ৳ {sellingPrice.toFixed(2)}
                         </span>
                       </div>
@@ -619,28 +631,28 @@ function AllItemMedicine() {
                     <button
                       type="button"
                       onClick={() => handleAddToCart(medicine)}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#00897b] py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#00796b]"
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FC630A] py-3 text-sm font-bold text-white shadow-md shadow-[#FC630A]/25 transition hover:bg-[#E05302] active:scale-[0.99]"
                     >
                       <FaPlus className="text-xs" />
                       <span>Add To Cart</span>
                     </button>
                   ) : (
-                    <div className="flex h-11 w-full items-center justify-between rounded-xl border border-slate-300 bg-white overflow-hidden shadow-xs">
+                    <div className="flex h-11 w-full items-center justify-between overflow-hidden rounded-xl border border-[#FFD6BC] bg-[#FFF4ED]/50 shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => handleDecrease(medicine, e)}
-                        className="flex h-full w-12 items-center justify-center text-slate-600 hover:bg-slate-100 transition active:scale-95"
+                        className="flex h-full w-12 cursor-pointer items-center justify-center text-slate-700 transition hover:bg-[#FFF4ED] hover:text-[#C2410C] active:scale-95"
                       >
                         <FaMinus />
                       </button>
-                      <span className="font-bold text-slate-800 text-base">
+                      <span className="text-base font-extrabold text-[#C2410C]">
                         {currentQty}
                       </span>
                       <button
                         type="button"
                         onClick={(e) => handleIncrease(medicine, e)}
                         disabled={stock > 0 && currentQty >= stock}
-                        className="flex h-full w-12 items-center justify-center bg-[#00897b] text-white hover:bg-[#00796b] transition active:scale-95 disabled:opacity-50"
+                        className="flex h-full w-12 cursor-pointer items-center justify-center bg-[#FC630A] text-white transition hover:bg-[#E05302] active:scale-95 disabled:opacity-50"
                       >
                         <FaPlus />
                       </button>
@@ -658,10 +670,10 @@ function AllItemMedicine() {
             <button
               type="button"
               onClick={handleSeeMore}
-              className="group flex items-center gap-2 rounded-xl bg-[#00897b] px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-teal-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#00796b] active:scale-95 sm:text-sm"
+              className="group flex cursor-pointer items-center gap-2 rounded-xl bg-[#FC630A] px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-[#FC630A]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E05302] active:scale-95 sm:text-sm"
             >
               <span>See More</span>
-              <FaChevronDown className="transition-transform duration-300 group-hover:translate-y-0.5 text-xs" />
+              <FaChevronDown className="text-xs transition-transform duration-300 group-hover:translate-y-0.5" />
             </button>
           </div>
         )}

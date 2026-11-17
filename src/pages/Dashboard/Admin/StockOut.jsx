@@ -19,7 +19,7 @@ import {
 
 const API = (import.meta.env.VITE_API_URL || "http://localhost:5000").trim();
 
-// NovaCare কোম্পানির তালিকা
+// MedFast কোম্পানির তালিকা
 const companies = [
   { name: "All Companies", value: "" },
   { name: "Square", value: "Square" },
@@ -346,7 +346,7 @@ export function StockOut({
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                      NovaCare স্টক আউট ও স্বল্প স্টক ম্যানেজার
+                      MedFast স্টক আউট ও স্বল্প স্টক ম্যানেজার
                     </h1>
                     <span className="rounded-full bg-rose-600/30 border border-rose-500/50 px-2.5 py-0.5 text-[10px] font-black uppercase text-rose-300">
                       🚨 স্টক ≤ ২ রিস্টক রুম

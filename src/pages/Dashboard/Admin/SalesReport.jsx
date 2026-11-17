@@ -22,7 +22,7 @@ const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).trim();
 
-const ORDERS_CACHE_KEY = "novacare_orders_cache_v1";
+const ORDERS_CACHE_KEY = "MedFast_orders_cache_v1";
 
 function SalesReport() {
   const { user } = useAuth();
@@ -436,7 +436,7 @@ function SalesReport() {
             )}
           </div>
           <h1 className="mt-1.5 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-            NovaCare Sales Report
+            MedFast Sales Report
           </h1>
           <p className="text-xs text-slate-500">
             সকল অ্যাক্টিভ অর্ডারের সঠিক হিসাব (Cancelled ও Returned অর্ডার বাদে)

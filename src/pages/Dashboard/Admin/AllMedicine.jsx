@@ -24,26 +24,26 @@ const AllMedicine = () => {
   // ১. আগের সার্চrr, কোম্পানি ও পেজ রিকভার
   const savedSearch =
     location.state?.search ??
-    sessionStorage.getItem("novacare_admin_med_search") ??
+    sessionStorage.getItem("MedFast_admin_med_search") ??
     "";
   const savedCompany =
     location.state?.company ??
-    sessionStorage.getItem("novacare_admin_med_company") ??
+    sessionStorage.getItem("MedFast_admin_med_company") ??
     "";
   const savedSort =
     location.state?.sort ??
-    sessionStorage.getItem("novacare_admin_med_sort") ??
+    sessionStorage.getItem("MedFast_admin_med_sort") ??
     "asc";
   const savedPage =
     Number(
       location.state?.page ??
-        sessionStorage.getItem("novacare_admin_med_page") ??
+        sessionStorage.getItem("MedFast_admin_med_page") ??
         1,
     ) || 1;
 
   const [lastEditedId, setLastEditedId] = useState(
     location.state?.lastEditedId ??
-      sessionStorage.getItem("novacare_admin_last_edited_id") ??
+      sessionStorage.getItem("MedFast_admin_last_edited_id") ??
       null,
   );
 
@@ -76,10 +76,10 @@ const AllMedicine = () => {
 
   // সেশন সংরক্ষণ
   useEffect(() => {
-    sessionStorage.setItem("novacare_admin_med_search", search);
-    sessionStorage.setItem("novacare_admin_med_company", company);
-    sessionStorage.setItem("novacare_admin_med_page", String(page));
-    sessionStorage.setItem("novacare_admin_med_sort", sort);
+    sessionStorage.setItem("MedFast_admin_med_search", search);
+    sessionStorage.setItem("MedFast_admin_med_company", company);
+    sessionStorage.setItem("MedFast_admin_med_page", String(page));
+    sessionStorage.setItem("MedFast_admin_med_sort", sort);
   }, [search, company, page, sort]);
 
   // ২. ⚡ ডাটাবেজ থেকে সম্পূর্ণ মেডিসিন লোড (আনলিমিটেড)
@@ -177,7 +177,7 @@ const AllMedicine = () => {
 
         const clearTimer = setTimeout(() => {
           setLastEditedId(null);
-          sessionStorage.removeItem("novacare_admin_last_edited_id");
+          sessionStorage.removeItem("MedFast_admin_last_edited_id");
         }, 5000);
 
         return () => clearTimeout(clearTimer);
@@ -197,9 +197,9 @@ const AllMedicine = () => {
     setSearch("");
     setCompany("");
     setPage(1);
-    sessionStorage.removeItem("novacare_admin_med_search");
-    sessionStorage.removeItem("novacare_admin_med_company");
-    sessionStorage.removeItem("novacare_admin_med_page");
+    sessionStorage.removeItem("MedFast_admin_med_search");
+    sessionStorage.removeItem("MedFast_admin_med_company");
+    sessionStorage.removeItem("MedFast_admin_med_page");
   };
 
   // ডিলিট হ্যান্ডলার
@@ -321,7 +321,7 @@ const AllMedicine = () => {
 
         setLastEditedId(quickEditMed._id);
         sessionStorage.setItem(
-          "novacare_admin_last_edited_id",
+          "MedFast_admin_last_edited_id",
           quickEditMed._id,
         );
         setQuickEditMed(null);

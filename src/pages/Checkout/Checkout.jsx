@@ -88,6 +88,7 @@ function Checkout() {
         icon: "warning",
         title: "Your Cart is Empty",
         text: "Please add medicines to your cart before proceeding to checkout.",
+        confirmButtonColor: "#FC630A",
       });
     }
 
@@ -96,6 +97,7 @@ function Checkout() {
         icon: "warning",
         title: "Required Information Missing",
         text: "Please provide a valid delivery address and active phone number.",
+        confirmButtonColor: "#FC630A",
       });
     }
 
@@ -148,9 +150,11 @@ function Checkout() {
           title: "Order Placed Successfully!",
           html: `
             <p class="text-sm text-slate-600">Your order has been confirmed.</p>
-            <p class="text-xs font-bold text-emerald-600 mt-2">Invoice: ${res.data.invoiceNo || "Generated"}</p>
+            <p style="color:#C2410C; font-weight:800; font-size:13px; margin-top:8px;">
+              Invoice: ${res.data.invoiceNo || "Generated"}
+            </p>
           `,
-          confirmButtonColor: "#059669",
+          confirmButtonColor: "#FC630A",
         });
 
         navigate("/my-orders");
@@ -163,6 +167,7 @@ function Checkout() {
         text:
           error.response?.data?.message ||
           "An error occurred while placing your order. Please try again.",
+        confirmButtonColor: "#FC630A",
       });
     } finally {
       setLoading(false);
@@ -172,12 +177,12 @@ function Checkout() {
   // যদি কার্ট খালি থাকে
   if (cart.length === 0) {
     return (
-      <div className="min-h-[75vh] bg-[#f8fafc] px-4 py-16 flex items-center justify-center">
-        <div className="w-full max-w-md rounded-3xl border border-slate-200/90 bg-white p-8 text-center shadow-xs">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+      <div className="flex min-h-[75vh] items-center justify-center bg-[#FAFAFA] px-4 py-16">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200/90 bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl border border-[#FFD6BC] bg-[#FFF4ED] text-[#FC630A]">
             <FaShoppingBag className="text-3xl" />
           </div>
-          <h2 className="mt-5 text-2xl font-black text-slate-800">
+          <h2 className="mt-5 text-2xl font-black text-slate-900">
             No Items to Checkout
           </h2>
           <p className="mt-2 text-xs text-slate-500">
@@ -185,7 +190,7 @@ function Checkout() {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs font-bold text-white shadow-md shadow-emerald-200 transition hover:bg-emerald-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FC630A] px-6 py-3 text-xs font-bold text-white shadow-md shadow-[#FC630A]/25 transition hover:bg-[#E05302]"
           >
             <FaArrowLeft />
             <span>Browse Medicines</span>
@@ -196,18 +201,20 @@ function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAFAFA] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         {/* HEADER */}
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-5">
+        <div className="mb-8 flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-800">
+              <span className="rounded-full border border-[#FFD6BC] bg-[#FFF4ED] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#C2410C]">
                 Final Step
               </span>
-              <span className="text-xs text-slate-400">Step 2 of 2</span>
+              <span className="text-xs font-medium text-slate-400">
+                Step 2 of 2
+              </span>
             </div>
-            <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="mt-1.5 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
               Shipping & Checkout
             </h1>
             <p className="text-xs text-slate-500">
@@ -217,7 +224,7 @@ function Checkout() {
 
           <Link
             to="/cart"
-            className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#C2410C] transition hover:text-[#FC630A]"
           >
             <FaArrowLeft className="text-[10px]" />
             <span>Return to Cart</span>
@@ -233,7 +240,7 @@ function Checkout() {
             {/* 1. SHIPPING ADDRESS CARD */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-7">
               <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FFD6BC]/70 bg-[#FFF4ED] text-[#FC630A]">
                   <FaMapMarkerAlt className="text-sm" />
                 </div>
                 <div>
@@ -251,7 +258,7 @@ function Checkout() {
                 <div>
                   <label className="block text-xs font-bold text-slate-700">
                     Street Address / House / Area{" "}
-                    <span className="text-red-500">*</span>
+                    <span className="text-[#FC630A]">*</span>
                   </label>
                   <div className="relative mt-1.5">
                     <textarea
@@ -259,7 +266,7 @@ function Checkout() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="e.g. House #12, Road #4, Sector #11, Uttara, Dhaka"
-                      className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100"
+                      className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-[#FC630A] focus:bg-white focus:ring-3 focus:ring-[#FFF4ED]"
                     />
                   </div>
                 </div>
@@ -267,10 +274,11 @@ function Checkout() {
                 {/* PHONE NUMBER FIELD */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700">
-                    Contact Phone Number <span className="text-red-500">*</span>
+                    Contact Phone Number{" "}
+                    <span className="text-[#FC630A]">*</span>
                   </label>
                   <div className="relative mt-1.5">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#FC630A]">
                       <FaPhoneAlt className="text-xs" />
                     </div>
                     <input
@@ -278,7 +286,7 @@ function Checkout() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="01XXXXXXXXX"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-9 pr-3 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-9 pr-3 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-[#FC630A] focus:bg-white focus:ring-3 focus:ring-[#FFF4ED]"
                     />
                   </div>
                   <p className="mt-1 text-[10px] text-slate-400">
@@ -288,8 +296,9 @@ function Checkout() {
 
                 {/* SPECIAL DELIVERY NOTE */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
-                    Optional Delivery Instructions
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                    <FaStickyNote className="text-[11px] text-[#FC630A]" />
+                    <span>Optional Delivery Instructions</span>
                   </label>
                   <div className="relative mt-1.5">
                     <textarea
@@ -297,7 +306,7 @@ function Checkout() {
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="e.g. Ring the bell twice, or leave with security"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-[#FC630A] focus:bg-white focus:ring-3 focus:ring-[#FFF4ED]"
                     />
                   </div>
                 </div>
@@ -307,7 +316,7 @@ function Checkout() {
             {/* 2. PAYMENT METHOD CARD */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-7">
               <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FFD6BC]/70 bg-[#FFF4ED] text-[#FC630A]">
                   <FaMoneyBillWave className="text-sm" />
                 </div>
                 <div>
@@ -322,33 +331,34 @@ function Checkout() {
 
               <div className="mt-4 space-y-2.5">
                 {/* Cash on Delivery (Active) */}
-                <label className="flex cursor-pointer items-center justify-between rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 p-4 transition">
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 border-[#FC630A] bg-[#FFF4ED]/55 p-4 transition">
                   <div className="flex items-center gap-3">
                     <input
                       type="radio"
                       name="payment"
                       checked={paymentMethod === "cod"}
                       onChange={() => setPaymentMethod("cod")}
-                      className="h-4 w-4 text-emerald-600 focus:ring-emerald-500"
+                      className="h-4 w-4 accent-[#FC630A]"
                     />
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
+                      <p className="text-xs font-extrabold text-slate-900">
                         Cash on Delivery (COD)
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-slate-600">
                         Pay in cash when your medicines are delivered to your
                         doorstep.
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-black uppercase text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#FC630A] px-2.5 py-1 text-[10px] font-black uppercase text-white shadow-xs">
+                    <FaCheckCircle className="text-[10px]" />
                     Recommended
                   </span>
                 </label>
 
                 {/* Digital / Online Payment Note */}
-                <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-3 text-center">
-                  <p className="text-[11px] text-slate-400">
+                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3 text-center">
+                  <p className="text-[11px] font-medium text-slate-500">
                     bKash / Nagad / Card payment available directly to rider
                     upon delivery.
                   </p>
@@ -371,17 +381,17 @@ function Checkout() {
                     {totalItems} medicines in order
                   </p>
                 </div>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
+                <span className="rounded-full border border-[#FFD6BC] bg-[#FFF4ED] px-2.5 py-0.5 text-xs font-extrabold text-[#C2410C]">
                   {cart.length} Products
                 </span>
               </div>
 
               {/* ITEMS MINI-LIST */}
-              <div className="mt-4 max-h-60 overflow-y-auto divide-y divide-slate-100 pr-1 text-xs">
+              <div className="mt-4 max-h-60 divide-y divide-slate-100 overflow-y-auto pr-1 text-xs">
                 {cart.map((item) => (
                   <div
                     key={item._id}
-                    className="py-2.5 flex items-center justify-between"
+                    className="flex items-center justify-between py-2.5"
                   >
                     <div className="min-w-0 flex-1 pr-3">
                       <h4 className="truncate font-bold text-slate-800">
@@ -391,13 +401,13 @@ function Checkout() {
                         {item.quantity} x ৳
                         {Number(item.sellingPrice).toFixed(2)}
                         {item.bikriPercent > 0 && (
-                          <span className="ml-1 text-emerald-600 font-bold">
+                          <span className="ml-1.5 font-bold text-[#C2410C]">
                             ({item.bikriPercent}% off)
                           </span>
                         )}
                       </p>
                     </div>
-                    <span className="font-bold text-slate-800">
+                    <span className="font-extrabold text-slate-900">
                       ৳{(item.quantity * item.sellingPrice).toFixed(2)}
                     </span>
                   </div>
@@ -405,8 +415,8 @@ function Checkout() {
               </div>
 
               {/* FREE SHIPPING BADGE */}
-              <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50/80 p-2.5 text-emerald-800 border border-emerald-100">
-                <FaTruck className="text-emerald-600 text-xs shrink-0" />
+              <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-[#FFD6BC] bg-[#FFF4ED]/80 p-3 text-[#9A3412]">
+                <FaTruck className="shrink-0 text-xs text-[#FC630A]" />
                 <span className="text-[11px] font-bold">
                   Free Express Delivery Applied (৳0.00)
                 </span>
@@ -422,7 +432,7 @@ function Checkout() {
                 </div>
 
                 {totalSavings > 0 && (
-                  <div className="flex justify-between text-emerald-600 font-bold">
+                  <div className="flex justify-between font-bold text-[#C2410C]">
                     <span>Discount Savings</span>
                     <span>- ৳{totalSavings.toFixed(2)}</span>
                   </div>
@@ -430,7 +440,7 @@ function Checkout() {
 
                 <div className="flex justify-between text-slate-600">
                   <span>Delivery Charge</span>
-                  <span className="font-black text-emerald-600">FREE</span>
+                  <span className="font-black text-[#FC630A]">FREE</span>
                 </div>
 
                 <div className="border-t border-slate-100 pt-3">
@@ -438,7 +448,7 @@ function Checkout() {
                     <span className="text-sm font-bold text-slate-900">
                       Grand Total
                     </span>
-                    <span className="text-2xl font-black text-emerald-700">
+                    <span className="text-2xl font-black text-[#C2410C]">
                       ৳{grandTotal.toFixed(2)}
                     </span>
                   </div>
@@ -453,7 +463,7 @@ function Checkout() {
                 type="button"
                 onClick={handleOrder}
                 disabled={loading}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-4 text-xs font-black uppercase tracking-wider text-white shadow-md shadow-emerald-200 transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FC630A] to-[#E05302] py-4 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-[#FC630A]/25 transition duration-300 hover:-translate-y-0.5 hover:from-[#E05302] hover:to-[#C2410C] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? (
                   <>
@@ -469,8 +479,8 @@ function Checkout() {
               </button>
 
               {/* TRUST & COMPLIANCE */}
-              <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-                <FaShieldAlt className="text-emerald-600" />
+              <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-500">
+                <FaShieldAlt className="text-[#FC630A]" />
                 <span>Encrypted 256-bit Secure Checkout</span>
               </div>
             </div>

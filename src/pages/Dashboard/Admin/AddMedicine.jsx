@@ -160,7 +160,7 @@ function AddMedicine({ onMedicineAdded }) {
               <span class="font-bold text-sm text-slate-900">${medicineData.medicineName}</span>
               <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">NEW ARRIVAL</span>
             </div>
-            <p><b>কোম্পানি:</b> ${medicineData.company || "NovaCare Pharma"} (${medicineData.category})</p>
+            <p><b>কোম্পানি:</b> ${medicineData.company || "MedFast Pharma"} (${medicineData.category})</p>
             <p><b>বিক্রয় মূল্য:</b> ৳${computedSellingPrice} | <b>MRP:</b> ৳${parsedMrpePrice}</p>
             <p><b>স্টক:</b> ${parsedStock} Pcs (বক্স: ${parsedBoxQuantity})</p>
             <hr class="border-slate-200 my-1" />
