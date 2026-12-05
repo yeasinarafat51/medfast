@@ -450,6 +450,14 @@ function Dashboard() {
                 <FaChartBar className="text-base" />
                 <span>Total Order</span>
               </NavLink>
+              <NavLink
+                to="/dashboard/companysummary"
+                className={menuClass}
+                onClick={closeSidebar}
+              >
+                <FaChartBar className="text-base" />
+                <span>Company summary</span>
+              </NavLink>
 
               <NavLink
                 to="/dashboard/sliders"
