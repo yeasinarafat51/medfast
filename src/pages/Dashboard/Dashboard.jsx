@@ -24,7 +24,7 @@ import Swal from "sweetalert2";
 import useAuth from "../../hooks/useAuth";
 
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL || " https://medfast-server-1.onrender.com"
 ).trim();
 
 // স্থায়ী Super Admin ইমেইল তালিকা (কখনো এক্সেস আটকাবে না)
@@ -456,7 +456,7 @@ function Dashboard() {
                 onClick={closeSidebar}
               >
                 <FaChartBar className="text-base" />
-                <span>Company summary</span>
+                <span>Company Summary</span>
               </NavLink>
 
               <NavLink

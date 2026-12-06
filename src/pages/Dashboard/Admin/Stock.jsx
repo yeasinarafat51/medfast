@@ -16,7 +16,7 @@ import {
 
 // আপনার ব্যাকএন্ড API এর URL
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL || " https://medfast-server-1.onrender.com"
 ).trim();
 
 // ডিফল্ট মেডিসিন ইমেজ প্লেসহোল্ডার

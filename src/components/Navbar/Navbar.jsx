@@ -26,7 +26,7 @@ const APK_DOWNLOAD_URL =
 
 // লাইভ ও লোকাল ব্যাকএন্ডের জন্য ডাইনামিক URL
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL || " https://medfast-server-1.onrender.com"
 ).trim();
 
 // স্থায়ী Super Admin ইমেইল তালিকা
@@ -408,7 +408,7 @@ function Navbar() {
           <span>Home</span>
         </NavLink>
 
-        <NavLink to="/medicines" className={bottomTabClass}>
+        <NavLink to="/allproduct" className={bottomTabClass}>
           <FaPills className="text-lg" />
           <span>Medicines</span>
         </NavLink>

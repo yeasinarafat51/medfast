@@ -19,7 +19,7 @@ import {
 import useAuth from "../../../hooks/useAuth";
 
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL || " https://medfast-server-1.onrender.com"
 ).trim();
 
 const ORDERS_CACHE_KEY = "MedFast_orders_cache_v1";

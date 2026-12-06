@@ -24,7 +24,7 @@ function DashboardHome() {
       setLoading(true);
 
       const res = await axios.get(
-        " http://localhost:5000/api/dashboard/admin-stats",
+        "  https://medfast-server-1.onrender.com/api/dashboard/admin-stats",
       );
 
       setStats(res.data);

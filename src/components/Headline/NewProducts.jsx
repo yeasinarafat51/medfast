@@ -14,7 +14,7 @@ import useCart from "../../hooks/useCart";
 import medisin from "../../imges/medpharm_pharmacy.jpg";
 
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL || " https://medfast-server-1.onrender.com"
 ).trim();
 
 // Fallback in-stock medicines when offline

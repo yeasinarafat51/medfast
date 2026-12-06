@@ -3,7 +3,9 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { Link, useLocation } from "react-router-dom";
 
-const API = (import.meta.env.VITE_API_URL || "http://localhost:5000").trim();
+const API = (
+  import.meta.env.VITE_API_URL || " https://medfast-server-1.onrender.com"
+).trim();
 
 const companies = [
   { name: "All Medicines", value: "" },

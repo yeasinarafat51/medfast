@@ -47,7 +47,7 @@ function Users() {
       }
 
       const res = await axios.get(
-        ` http://localhost:5000/api/users?search=${encodeURIComponent(
+        `  https://medfast-server-1.onrender.com/api/users?search=${encodeURIComponent(
           search.trim(),
         )}&page=${page}&limit=${limit}&sort=${sort}`,
       );
@@ -125,7 +125,7 @@ function Users() {
       if (!result.isConfirmed) return;
 
       const res = await axios.patch(
-        ` http://localhost:5000/api/users/${id}/role`,
+        `  https://medfast-server-1.onrender.com/api/users/${id}/role`,
         {
           role: nextRole,
         },
@@ -176,7 +176,9 @@ function Users() {
     if (!result.isConfirmed) return;
 
     try {
-      const res = await axios.delete(` http://localhost:5000/api/users/${id}`);
+      const res = await axios.delete(
+        `  https://medfast-server-1.onrender.com/api/users/${id}`,
+      );
 
       if (res.data.success) {
         await Swal.fire({

@@ -82,7 +82,7 @@ function Register() {
       // ========================================
 
       await axios.post(
-        "http://localhost:5000/api/users",
+        " https://medfast-server-1.onrender.com/api/users",
         {
           name: data.name.trim(),
           address: data.address.trim(),

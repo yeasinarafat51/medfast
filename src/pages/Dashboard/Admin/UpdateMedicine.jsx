@@ -3,7 +3,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 
-const API = "http://localhost:5000";
+const API = " https://medfast-server-1.onrender.com";
 
 const companies = [
   "Square",

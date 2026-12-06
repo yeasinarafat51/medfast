@@ -17,7 +17,8 @@ import {
 import useCart from "../../hooks/useCart";
 import useAuth from "../../hooks/useAuth";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL =
+  import.meta.env.VITE_API_URL || " https://medfast-server-1.onrender.com";
 
 function Checkout() {
   const { cart, clearCart } = useCart();
